@@ -8,17 +8,23 @@ let computerWins = 0;
 const rps = ["rock", "paper", "scissors"];
 //winner ? playerWins++ : computerWins++;
 function playRound(playerChoice) {
-    let computerChoice = null;
-    computerChoice = rps[Math.floor(Math.random() * 3)];
+    let computerChoice = rps[Math.floor(Math.random() * 3)];
+    document.getElementById("computerImg").src = `images/${computerChoice}.svg`;
+    document.getElementById("playerImg").src = `images/${playerChoice}.svg`;
     console.log("opponent " + computerChoice);
     console.log("player " + playerChoice);
     if (playerChoice !== computerChoice) {
-        (playerChoice === "rock" && computerChoice !== "paper") ? playerWins++ : computerWins++;
-        (playerChoice === "paper" && computerChoice !== "scissors") ? playerWins++ : computerWins++;
-        (playerChoice === "scissors" && computerChoice !== "rock") ? playerWins++ : computerWins++;
+        if (playerChoice === "rock") {
+            if (computerChoice !== "paper") {
+                playerWins++;
+            } else {computerWins++;}
+        }
     } else {
         console.log("tie");
     }
+
+    document.getElementById("playerScore").textContent = playerWins;
+    document.getElementById("computerScore") = computerWins;
 }
 
 for (const buttonName of rps) {
