@@ -9,13 +9,15 @@ let computerWins = 0;
 const rps = ["rock", "paper", "scissors"];
 //winner ? playerWins++ : computerWins++;
 function playerWon() {
-    playerWins++
+    playerWins++;
     (playerWins !== 2) ? byid("roundResult").textContent = playerName + " wins this round" : byid("roundResult").textContent = playerName + " wins!";
 }
+
 function computerWon() {
-    computerWins++
+    computerWins++;
     (computerWins !== 2) ? byid("roundResult").textContent = "The computer wins this round" : byid("roundResult").textContent = "The computer wins!";
 }
+
 function playRound(playerChoice) {
     console.log("player " + playerChoice);
     byid("playerImg").src = `images/${playerChoice}.svg`;
@@ -32,10 +34,10 @@ function playRound(playerChoice) {
         if (playerChoice === "scissors") {
             (computerChoice !== "rock") ? playerWon() : computerWon();
         }
-    } else {byid("roundResult").textContent = "Tie"}
+    } else { byid("roundResult").textContent = "Tie" }
     byid("playerScore").textContent = playerWins;
     byid("computerScore").textContent = computerWins;
-    if (Math.max(playerWins,computerWins) === 2) {
+    if (Math.max(playerWins, computerWins) === 2) {
         byid("removeremoveremove").style.display = 'none';
         byid("winBanner").classList.remove("d-none");
         for (const buttonName of rps) {
@@ -43,10 +45,13 @@ function playRound(playerChoice) {
         }
     }
 }
+
 byid("resetBtn").addEventListener("click", () => {
+    byid("playerImg").src = `images/mystery.svg`;
+    byid("computerImg").src = `images/mystery.svg`;
     for (const buttonName of rps) {
-            byid(buttonName + "Btn").style.display = "";
-        }
+        byid(buttonName + "Btn").style.display = "";
+    }
     byid("removeremoveremove").style.display = '';
     byid("winBanner").classList.add("d-none");
     playerWins = 0;
@@ -55,6 +60,7 @@ byid("resetBtn").addEventListener("click", () => {
     byid("computerScore").textContent = computerWins;
     byid("roundResult").textContent = "New game"
 });
+
 for (const buttonName of rps) {
     console.log(buttonName);
     byid(buttonName + "Btn").addEventListener("click", () => {
