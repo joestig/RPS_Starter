@@ -1,42 +1,63 @@
+const byid = id => document.getElementById(id); //easier
 let playerName = prompt("What is your name?") || "Player";
-document.getElementById("greeting").textContent = "Hello, " + playerName;
-document.getElementById("playerLabel").textContent = playerName;
+
+byid("greeting").textContent = "Hello, " + playerName;
+byid("playerLabel").textContent = playerName;
 //scoring variables
 let playerWins = 0;
 let computerWins = 0;
 const rps = ["rock", "paper", "scissors"];
 //winner ? playerWins++ : computerWins++;
+function playerWon() {
+    playerWins++
+    (playerWins !== 2) ? byid("roundResult").textContent = playerName + " wins this round" : byid("roundResult").textContent = playerName + " wins!";
+}
+function computerWon() {
+    computerWins++
+    (computerWins !== 2) ? byid("roundResult").textContent = "The computer wins this round" : byid("roundResult").textContent = "The computer wins!";
+}
 function playRound(playerChoice) {
     console.log("player " + playerChoice);
-    document.getElementById("playerImg").src = `images/${playerChoice}.svg`;
+    byid("playerImg").src = `images/${playerChoice}.svg`;
     let computerChoice = rps[Math.floor(Math.random() * 3)];
-    document.getElementById("computerImg").src = `images/${computerChoice}.svg`;
+    byid("computerImg").src = `images/${computerChoice}.svg`;
     console.log("opponent " + computerChoice);
     if (playerChoice !== computerChoice) {
         if (playerChoice === "rock") {
-            if (computerChoice !== "paper") {
-                playerWins++;
-            } else {computerWins++;}
+            (computerChoice !== "paper") ? playerWon() : computerWon();
         }
         if (playerChoice === "paper") {
-            if (computerChoice !== "scissors") {
-                playerWins++;
-            } else {computerWins++;}
+            (computerChoice !== "scissors") ? playerWon() : computerWon();
         }
         if (playerChoice === "scissors") {
-            if (computerChoice !== "rock") {
-                playerWins++;
-            } else {computerWins++;}
+            (computerChoice !== "rock") ? playerWon() : computerWon();
+        }
+    } else {byid("roundResult").textContent = "Tie"}
+    byid("playerScore").textContent = playerWins;
+    byid("computerScore").textContent = computerWins;
+    if (Math.max(playerWins,computerWins) === 2) {
+        byid("removeremoveremove").style.display = 'none';
+        byid("winBanner").classList.remove("d-none");
+        for (const buttonName of rps) {
+            byid(buttonName + "Btn").style.display = "none";
         }
     }
-
-    document.getElementById("playerScore").textContent = playerWins;
-    document.getElementById("computerScore").textContent = computerWins;
 }
-
+byid("resetBtn").addEventListener("click", () => {
+    for (const buttonName of rps) {
+            byid(buttonName + "Btn").style.display = "";
+        }
+    byid("removeremoveremove").style.display = '';
+    byid("winBanner").classList.add("d-none");
+    playerWins = 0;
+    computerWins = 0;
+    byid("playerScore").textContent = playerWins;
+    byid("computerScore").textContent = computerWins;
+    byid("roundResult").textContent = "New game"
+});
 for (const buttonName of rps) {
     console.log(buttonName);
-    document.getElementById(buttonName + "Btn").addEventListener("click", (ev) => {
+    byid(buttonName + "Btn").addEventListener("click", () => {
         playRound(buttonName);
     });
 }
