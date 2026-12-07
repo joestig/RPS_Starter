@@ -6,9 +6,8 @@ let nameEntered = false;
 let playerWins = 0;
 let computerWins = 0;
 const rps = ["rock", "paper", "scissors"];
-//winner ? playerWins++ : computerWins++;
 byid("submitName").addEventListener("click", () => {
-    const name = byid('name').value;
+    const name = (byid('name').value).trim();
     if (name) {
         nameEntered = true;
         byid("name").remove();
@@ -22,12 +21,12 @@ byid("submitName").addEventListener("click", () => {
 });
 function playerWon() {
     playerWins++;
-    (playerWins !== 2) ? byid("roundResult").textContent = playerName + " wins this round" : byid("roundResult").textContent = playerName + " wins!";
+    byid("roundResult").textContent = (playerWins !== 2) ? playerName + " wins this round" : playerName + " wins!";
 }
 
 function computerWon() {
     computerWins++;
-    (computerWins !== 2) ? byid("roundResult").textContent = "The computer wins this round" : byid("roundResult").textContent = "The computer wins!";
+    byid("roundResult").textContent = (computerWins !== 2) ? "The computer wins this round" : "The computer wins!";
 }
 
 function playRound(playerChoice) {
