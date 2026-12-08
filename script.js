@@ -5,6 +5,7 @@ let playerName = "Player";
 let nameEntered = false;
 let playerWins = 0;
 let computerWins = 0;
+const firstTo = 2;
 const rps = ["rock", "paper", "scissors"];
 byid("submitName").addEventListener("click", () => {
     const name = (byid('name').value).trim();
@@ -49,7 +50,7 @@ function playRound(playerChoice) {
         } else { byid("roundResult").textContent = "Tie" }
         byid("playerScore").textContent = playerWins;
         byid("computerScore").textContent = computerWins;
-        if (Math.max(playerWins, computerWins) === 2) {
+        if (Math.max(playerWins, computerWins) === firstTo) {
             byid("removeremoveremove").style.display = 'none';
             byid("winBanner").classList.remove("d-none");
             for (const buttonName of rps) {
