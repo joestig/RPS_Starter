@@ -3,7 +3,11 @@ html, body {
     background: #EDEFF2;
     --eeffoc: rgba(27, 31, 35, 0.15);
 }
-
+/* #gameOptions {
+  width: 75vw;
+  margin-left: auto;
+  margin-right: auto;
+} */
 .opaque {
     /* From https://css.glass */
 background: rgba(255, 255, 255, 0.2);
@@ -11,9 +15,8 @@ border-radius: 16px;
 box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 backdrop-filter: blur(5px);
 -webkit-backdrop-filter: blur(5px);
-border: 1px solid rgba(255, 255, 255, 0.3);
+border: 1px solid var(--eeffoc);
 }
-
 button {
   background-color: #FAFBFC;
   border: 1px solid var(--eeffoc);
@@ -32,7 +35,7 @@ button:hover {
   transform: scale(1.025);
 }
 button:active {
-    transition-duration: 0.05s;
+    transition-duration: 0.025s;
     background-color: #d8d8d8;
     transform: scaleX(1.1) translateY(5%);
 }
@@ -44,20 +47,13 @@ button:disabled {
   cursor: default;
 }
 
-.button-4:active {
-  background-color: #EDEFF2;
-  box-shadow: rgba(225, 228, 232, 0.2) 0 1px 0 inset;
-  transition: none 0s;
+#gameOptions {
+  transition: opacity 0.6s cubic-bezier(0.3, 0, 0.5, 1), display 0.6s;
+  transition-behavior: allow-discrete;
 }
 
-.button-4:focus {
-  outline: 1px transparent;
-}
-
-.button-4:before {
-  display: none;
-}
-
-.button-4:-webkit-details-marker {
+#gameOptions.fade-out {
+  opacity: 0;
+  pointer-events: none;
   display: none;
 }
