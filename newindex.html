@@ -14,9 +14,9 @@
 </head>
 
 <body>
-    <div class="text-center m-3 mx-auto">
-        <h1>Rock Paper Scissors</h1>
-        <div id="gameOptions" class="mt-5 opaque w-75 mx-auto p-5">
+    <div class="text-center mx-auto">
+        <!-- <h1 id="pageTitle">Rock Paper Scissors</h1> -->
+        <div id="gameOptions" class="opaque w-75 p-5 position-absolute top-50 start-50 translate-middle">
             <h3>Game options</h3>
             <div class="form-field p-3">
                 <label for="username" class="form-label">Username</label>
@@ -44,11 +44,39 @@
         </div>
     </div>
 
-    <div id="game" class="container-fluid mx-0">
+    <div id="game" class="mx-0">
 
         <div class="row g-0">
-            <div class="sm:col-6 bg-success fg-white" id="playerSide">hjkhj</div>
-            <div class="sm:col-6 bg-danger fg-white" id="computerSide">col-4</div>
+            <div class="md:col-6 bg-success fg-white side p-10 position-relative" id="playerSide">
+                <h1 class="md:text-start text-center">Player</h1>
+                <h1 class="fs-6xl position-absolute top-50 start-50 translate-middle">1</h1>
+                <div id="playerButtonsDiv" class="md:d-none w-75 d-flex flex-row flex-md-column position-absolute bottom-0 start-50 translate-middle-x">
+                    <a class="playerButton clickable">
+                        <img src='images/rock.svg'>
+                    </a>
+                    <a class="playerButton clickable">
+                        <img src='images/paper.svg'>
+                    </button>
+                    <a class="playerButton clickable">
+                        <img src='images/scissors.svg'>
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-6 bg-danger fg-white side p-10 position-relative" id="computerSide">
+                <h1 class="md:text-end text-center">Computer</h1>
+                <h1 class="fs-6xl position-absolute top-50 start-50 translate-middle">1</h1>
+                <div id="computerButtonsDiv" class="md:d-none w-75 d-flex flex-row flex-md-column position-absolute bottom-0 start-50 translate-middle-x">
+                    <a class="computerButton nonclickable">
+                        <img src='images/rock.svg'>
+                    </a>
+                    <a class="computerButton nonclickable">
+                        <img src='images/paper.svg'>
+                    </button>
+                    <a class="computerButton nonclickable">
+                        <img src='images/scissors.svg'>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </body>
